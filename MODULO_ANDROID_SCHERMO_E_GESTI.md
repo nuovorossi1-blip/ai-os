@@ -4,7 +4,8 @@
 > modificata (Capacitor o altro), insieme a `MODULO_ANDROID_AUTOAGGIORNANTE.md` e a
 > `STILE_GRAFICO.md`. Non è facoltativa e non va chiesta all'utente.
 >
-> Implementazione reale e verificata: GymBuilder (nuovorossi1-blip/gymbuilder), APK 1.0.60.
+> Implementazione reale e verificata: GymBuilder (nuovorossi1-blip/gymbuilder), APK 1.0.60;
+> Gestionale palestra APK 0.1.6 (barre, Indietro nativo e nelle finestre); Jupiter (menu e avvisi).
 > Il codice è la prova, questo file è un indizio: se lì cambia, riallinea questo file.
 
 ## Perché esiste
@@ -71,6 +72,16 @@ contenuto davvero non ci sta.
   (allenamento in corso, compilazione lunga, pagamento) **non esce**: si mette una voce
   "tappo" nella cronologia (`history.pushState`) e su `popstate` si apre una scelta
   (es. "Dove sei" / "Vuoi uscire?") rimettendo il tappo. Per uscire c'è un pulsante esplicito.
+- **Lato nativo, obbligatorio**: Capacitor 3+ senza il plugin `@capacitor/app` **chiude l'app a
+  ogni Indietro** (la pagina non riceve nulla). Nella `MainActivity` va registrato un
+  `OnBackPressedCallback`: se `getBridge().getWebView().canGoBack()` → `goBack()` (la pagina riceve
+  `popstate` e chiude la finestra aperta), altrimenti uscita solo con un secondo Indietro entro 2,5 s
+  e un Toast "Premi di nuovo indietro per uscire". Esempi: Jupiter `MainActivity.java`, Gestionale
+  palestra `scripts/prepare-android.mjs` (APK 0.1.6). Cambiare la MainActivity vuol dire APK nuova.
+- **Finestre e menu nella pagina** (modali, pannelli, menu laterale): all'apertura una voce "tappo"
+  (`history.pushState({...history.state, …}, '')`), su `popstate` si chiude la finestra; se si chiude
+  dal pulsante ✕ si consuma il tappo con `history.back()` ignorando quel `popstate`. Da una
+  sotto-finestra si torna alla finestra madre, da una sezione alla schermata principale.
 - **Home / app in background** (swipe dal basso): l'app non perde lo stato. Timer e avvisi
   che devono suonare fuori dall'app passano da un servizio nativo (suono con volume della
   sveglia + vibrazione + notifica), e lo stato si salva per riprendere al ritorno.
