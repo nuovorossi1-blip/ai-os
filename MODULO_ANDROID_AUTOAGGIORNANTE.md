@@ -1,5 +1,8 @@
 # MODULO — App Android installabile e auto-aggiornante
 
+> **Insieme a questo modulo va SEMPRE applicato `MODULO_ANDROID_SCHERMO_E_GESTI.md`**
+> (barre di sistema, gesti, background: obbligatorio per ogni APK dal 04/11/2026).
+
 > Modulo opzionale referenziato da `AIOS_PROTOCOL.md`. Si applica quando un progetto
 > AI-OS deve offrire, oltre al sito/PWA normale, un'app Android che si installa con
 > un'icona vera e si aggiorna da sola senza passare dal Play Store.

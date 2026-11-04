@@ -221,6 +221,10 @@ Fai tu, in quest'ordine, dichiarando all'utente cosa sta succedendo:
    auto-aggiornante, applica qui `MODULO_ANDROID_AUTOAGGIORNANTE.md` per intero
    (Capacitor, plugin nativo, pipeline di build). Non è un'aggiunta rimandabile a
    dopo: fa parte della fase che stai consegnando oggi.
+2-ter. **Ogni APK** (nuova o modificata) applica anche
+   `MODULO_ANDROID_SCHERMO_E_GESTI.md`, OBBLIGATORIO: barre di sistema che non coprono
+   l'app (tasti e gesti), schermate d'uso in una pagina sola con i pulsanti sempre
+   visibili, tasto/gesto Indietro e app in background gestiti, verifica sull'emulatore.
 3. Scrivi i due file di memoria AI-OS (vedi *I FILE DI MEMORIA* più sotto):
    - `AIOS_PROJECT.json`
    - `AIOS_STATE.md`
