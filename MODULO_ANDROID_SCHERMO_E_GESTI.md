@@ -56,6 +56,13 @@ contenuto davvero non ci sta.
 - Intestazione e pulsanti principali `shrink-0`: **sempre visibili**, i pulsanti fermi in basso.
 - La parte centrale `min-h-0 flex-1 overflow-y-auto`: scorre solo lei, se il testo è lungo.
 - Spazi verticali contenuti (niente `mt-12` / numeri giganti che spingono giù i pulsanti).
+- **Quando la pagina scorre** (qualsiasi pagina, non solo quelle d'uso): scorrendo fino in fondo
+  l'ultimo elemento si ferma **sopra** la barra di navigazione (tasti o gesti) e sopra un eventuale
+  menu fisso in basso. Il contenitore che scorre ha in fondo
+  `pb-[calc(<altezza menu fisso>+env(safe-area-inset-bottom)+1rem)]` (senza menu: `max(1rem,env(safe-area-inset-bottom))`).
+  Nessun pulsante deve restare toccabile solo "sotto" la barra.
+- Dimensioni: si usano `dvh` (altezza vera dello schermo con le barre), mai `100vh`, che su
+  telefono include la parte coperta dalle barre.
 
 ## 3. Gesti e tasto Indietro
 
@@ -82,7 +89,7 @@ contenuto davvero non ci sta.
 3. Foto (`adb exec-out screencap -p`) con navigazione a gesti **e** a 3 tasti
    (`adb shell cmd overlay enable com.android.internal.systemui.navbar.threebutton` /
    `...navbar.gestural` per passare dall'una all'altra).
-4. Schermata d'uso a 412 px: pulsanti principali visibili senza scorrere.
+4. Schermata d'uso a 412 px: pulsanti principali visibili senza scorrere; pagina lunga scorsa fino in fondo: l'ultimo pulsante sopra la barra.
 5. Indietro durante il flusso critico: non esce. Home durante un timer: suona e vibra.
 6. Nel rapporto all'utente: cosa è stato provato davvero e cosa no (es. iPhone senza
    simulatore = non verificato).
