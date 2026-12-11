@@ -95,3 +95,7 @@ all'utente. Ha priorità su ogni altro file di questo repository.
 ## Licenza
 
 MIT — vedi [LICENSE](./LICENSE).
+
+## Replicarlo su un PC nuovo
+Apri un assistente (Claude, Codex...) nella cartella del progetto e scrivi:
+**"Leggi REPLICA.md e rendi attivo il progetto su questo PC"**. Il file gli dice cosa fare da solo e cosa chiederti.
